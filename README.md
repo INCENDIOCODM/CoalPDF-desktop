@@ -194,6 +194,12 @@ PDFtoImage 5.2.1 uses the SkiaSharp 3.x line shared by Avalonia 12.2.1.
 
 CoalPDF is licensed under the [GNU General Public License, version 3](LICENSE). The source for each version is available from its [GitHub release](https://github.com/INCENDIOCODM/CoalPDF-desktop/releases).
 
+## Release download graph
+
+![Bar chart of GitHub release asset downloads for Windows, macOS, Linux, updater packages, updater feeds, and other assets](docs/stats/release-downloads.png)
+
+This snapshot counts GitHub release asset downloads, including automatic updater requests. The download badge above shows the current total. [View downloads](https://github.com/INCENDIOCODM/CoalPDF-desktop/releases)
+
 ## Star history
 
 <a href="https://www.star-history.com/#INCENDIOCODM/CoalPDF-desktop&Date">
