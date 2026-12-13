@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.Views.Chrome.ModeRibbonView">
+  <Border Classes="chrome command-ribbon" Height="45">
+    <Grid ColumnDefinitions="Auto,*,Auto" Margin="16,0">
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <RadioButton x:Name="ReadMode" Classes="segment" GroupName="StudioMode" IsChecked="True">
+          <StackPanel Orientation="Horizontal" Spacing="5"><PathIcon Data="{StaticResource PagesIcon}" Width="13" Height="13" /><TextBlock Text="Read &amp; View" /></StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="InkMode" Classes="segment" GroupName="StudioMode">
+          <StackPanel Orientation="Horizontal" Spacing="5"><PathIcon Data="{StaticResource PenIcon}" Width="13" Height="13" /><TextBlock Text="Annotate &amp; Ink" /></StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="OrganizerMode" Classes="segment" GroupName="StudioMode" ToolTip.Tip="Page Organizer" AutomationProperties.Name="Page Organizer">
+          <PathIcon Data="{StaticResource OrganizeIcon}" Width="16" Height="16" />
+        </RadioButton>
+        <Border Classes="tool-divider" />
+      </StackPanel>
+      <ScrollViewer x:Name="ContextToolsScroll" Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <Grid Margin="3,0">
+          <StackPanel x:Name="ReadTools" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <ToggleButton x:Name="HandTool" Classes="ribbon-tool" Content="Hand Pan" />
+            <ToggleButton x:Name="SelectTool" Classes="ribbon-tool" Content="Text Select" IsChecked="True" />
+            <ToggleButton x:Name="TrimButton" Classes="ribbon-tool" Content="Trim Margins" />
+            <ToggleButton x:Name="RulerButton" Classes="ribbon-tool" Content="Reading Ruler" ToolTip.Tip="Reading ruler (Alt+R)" />
+            <Button x:Name="RotateLeft" Classes="ribbon-tool" ToolTip.Tip="Rotate left" AutomationProperties.Name="Rotate left" Content="↶ Rotate Left" />
+            <Button x:Name="RotateRight" Classes="ribbon-tool" ToolTip.Tip="Rotate right" AutomationProperties.Name="Rotate right" Content="↷ Rotate Right" />
+          </StackPanel>
+          <StackPanel x:Name="InkTools" Orientation="Horizontal" Spacing="3" VerticalAlignment="Center" IsVisible="False">
+            <StackPanel x:Name="InkButtons" Orientation="Horizontal" Spacing="1" />
+            <Button x:Name="Shapes" Classes="ribbon-tool">
+              <StackPanel Orientation="Horizontal" Spacing="4"><PathIcon Data="{StaticResource ShapesIcon}" Width="14" Height="14" /><TextBlock Text="Shapes" /></StackPanel>
+            </Button>
+            <ComboBox x:Name="StampChoice" Classes="ribbon-select" IsVisible="False" SelectedIndex="0" ToolTip.Tip="Stamp label">
+              <ComboBoxItem Content="IMPORTANT" /><ComboBoxItem Content="EXAM" />
+              <ComboBoxItem Content="REVIEW" /><ComboBoxItem Content="DONE" />
+            </ComboBox>
+            <Border Classes="tool-divider" />
+            <StackPanel x:Name="InkSwatches" Orientation="Horizontal" Spacing="0" VerticalAlignment="Center" />
+            <Button x:Name="Thinner" Classes="icon-button" Content="−" ToolTip.Tip="Thinner stroke" />
+            <TextBlock x:Name="RibbonInkWidth" Classes="muted" VerticalAlignment="Center" />
+            <Button x:Name="Thicker" Classes="icon-button" Content="+" ToolTip.Tip="Thicker stroke" />
+          </StackPanel>
+          <StackPanel x:Name="OrganizerTools" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center" IsVisible="False">
+            <Button x:Name="SelectAllPages" Classes="ribbon-tool" Content="Select all" />
+            <Button x:Name="RotateSelected" Classes="icon-button" Content="Rotate CW" ToolTip.Tip="Rotate clockwise" />
+            <Button x:Name="RotateSelectedLeft" Classes="icon-button" Content="Rotate CCW" ToolTip.Tip="Rotate counter-clockwise" />
+            <Button x:Name="ExtractPage" Classes="ribbon-tool" Content="Extract pages" />
+            <Button x:Name="MergePages" Classes="ribbon-tool" Content="Merge PDF" />
+            <Button x:Name="DeletePage" Classes="ribbon-tool" Content="Delete selected" />
+            <Button x:Name="PageActions" Classes="ribbon-tool" Content="More ▾" />
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+        <Border Classes="tool-divider" />
+        <Button x:Name="RibbonZoomOut" Classes="icon-button" Content="−" ToolTip.Tip="Zoom out" />
+        <Button x:Name="RibbonZoom" Classes="zoom-readout" Content="100%" ToolTip.Tip="Reset zoom" />
+        <Button x:Name="RibbonZoomIn" Classes="icon-button" Content="+" ToolTip.Tip="Zoom in" />
+        <Button x:Name="RibbonFitWidth" Classes="ribbon-tool" Content="Fit Width" ToolTip.Tip="Fit width" />
+        <Button x:Name="RibbonFitPage" Classes="ribbon-tool" Content="Fit Page" ToolTip.Tip="Fit page" />
+        <ToggleButton x:Name="DarkButton" Classes="switch ribbon-switch" Content="Smart Dark" ToolTip.Tip="Smart Dark (Ctrl+I)" Margin="3,0" />
+        <ComboBox x:Name="PresetBox" Classes="ribbon-select" Width="162" PlaceholderText="PDF color preset" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

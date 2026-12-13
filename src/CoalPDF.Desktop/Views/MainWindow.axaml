@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:chrome="using:CoalPDF.Desktop.Views.Chrome"
+        xmlns:side="using:CoalPDF.Desktop.Views.Sidebars"
+        xmlns:viewport="using:CoalPDF.Desktop.Views.Viewport"
+        x:Class="CoalPDF.Desktop.Views.MainWindow" Title="CoalPDF-Desktop" UseLayoutRounding="True" Icon="/Assets/CoalPDF.ico"
+        Width="1360" Height="860" MinWidth="850" MinHeight="550"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="44"
+        TransparencyLevelHint="Mica, AcrylicBlur, Transparent" Background="{DynamicResource CanvasBrush}">
+  <Grid RowDefinitions="Auto,Auto,*,38">
+    <chrome:TitleTabBarView x:Name="Chrome" />
+    <chrome:ModeRibbonView x:Name="Ribbon" Grid.Row="1" />
+    <Grid x:Name="StudioColumns" Grid.Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="190" MinWidth="160" MaxWidth="440" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="270" MinWidth="220" MaxWidth="440" />
+      </Grid.ColumnDefinitions>
+      <side:LeftNavigationRailView x:Name="NavigationRail" />
+      <side:ThumbnailDrawerView x:Name="Sidebar" Grid.Column="1" />
+      <GridSplitter x:Name="DrawerSplitter" Grid.Column="2" Classes="studio-splitter" AutomationProperties.Name="Resize navigation drawer" />
+      <viewport:PdfWorkspaceView x:Name="WorkspaceView" Grid.Column="3" />
+      <GridSplitter x:Name="InspectorSplitter" Grid.Column="4" Classes="studio-splitter" AutomationProperties.Name="Resize inspector" />
+      <side:RightInspectorView x:Name="FilterDrawer" Grid.Column="5" />
+    </Grid>
+    <chrome:StatusBarView x:Name="StatusBar" Grid.Row="3" />
+    <Canvas x:Name="ReadingOverlays" Grid.RowSpan="4" ClipToBounds="True" />
+  </Grid>
+</Window>

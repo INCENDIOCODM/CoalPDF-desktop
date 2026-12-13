@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:CoalPDF.Desktop.Controls"
+             x:Class="CoalPDF.Desktop.Views.Sidebars.RightInspectorView">
+  <Border Classes="dock" BorderThickness="1,0,0,0">
+    <Grid RowDefinitions="44,*">
+      <Border Classes="chrome" Padding="16,0,12,0">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <TextBlock Text="Properties" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
+          <Button x:Name="InspectorSettings" Grid.Column="1" Classes="icon-button" ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
+            <PathIcon Data="{StaticResource GearIcon}" Width="14" Height="14" />
+          </Button>
+          <Button x:Name="CloseInspector" Grid.Column="2" Classes="icon-button" Content="×" ToolTip.Tip="Close inspector" AutomationProperties.Name="Close inspector" />
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Row="1" x:Name="InspectorScroll">
+      <StackPanel Margin="16,15,18,14" Spacing="8">
+        <TextBlock Text="App Appearance" Classes="section" />
+        <ComboBox x:Name="AppThemePicker" Classes="ribbon-select" Height="30" HorizontalAlignment="Stretch" AutomationProperties.Name="App theme" />
+        <WrapPanel x:Name="AppThemeChips" Classes="app-theme-chips" ItemSpacing="7" LineSpacing="6" />
+        <TextBlock Text="Night Mode &amp; Color Grading" Classes="section" Margin="0,12,0,2" />
+        <ToggleButton x:Name="InspectorDark" Classes="switch inspector-switch" Content="Smart Dark" HorizontalAlignment="Stretch" />
+        <WrapPanel x:Name="InspectorPresets" Classes="pdf-preset-chips" ItemSpacing="7" LineSpacing="6" Margin="0,4,0,7" />
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Invert Strength" Classes="muted" />
+            <TextBlock x:Name="StrengthLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Strength" Classes="studio-slider grading-slider" AutomationProperties.Name="Invert strength" Maximum="1" />
+        </StackPanel>
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Brightness" Classes="muted" />
+            <TextBlock x:Name="BrightnessLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Brightness" Classes="studio-slider grading-slider" AutomationProperties.Name="Brightness" Minimum="-.45" Maximum=".45" />
+        </StackPanel>
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Contrast" Classes="muted" />
+            <TextBlock x:Name="ContrastLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Contrast" Classes="studio-slider grading-slider" AutomationProperties.Name="Contrast" Minimum="-.6" Maximum="1" />
+        </StackPanel>
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Warmth / Sepia" Classes="muted" />
+            <TextBlock x:Name="WarmthLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Warmth" Classes="studio-slider grading-slider" AutomationProperties.Name="Warmth / Sepia" Maximum="1" />
+        </StackPanel>
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Hue" Classes="muted" />
+            <TextBlock x:Name="HueLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Hue" Classes="studio-slider grading-slider" AutomationProperties.Name="PDF hue in degrees"
+                  Minimum="-180" Maximum="180" SmallChange="1" LargeChange="15" TickFrequency="1" IsSnapToTickEnabled="True" />
+        </StackPanel>
+        <StackPanel Spacing="2" Margin="0,1,0,2">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Grayscale" Classes="muted" />
+            <TextBlock x:Name="GrayscaleLabel" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <Slider x:Name="Grayscale" Classes="studio-slider grading-slider" AutomationProperties.Name="Grayscale" Maximum="1" />
+        </StackPanel>
+        <ToggleButton x:Name="ImagePreserve" Classes="switch inspector-switch" Content="Image preservation" HorizontalAlignment="Stretch" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="5">
+          <StackPanel Spacing="3">
+            <TextBlock Text="Background tint" Classes="muted" />
+            <Grid>
+              <TextBox x:Name="BackgroundTint" Classes="studio-input studio-search" PlaceholderText="#F2EFE9" MaxLength="7" Padding="8,0,29,0" />
+              <Button x:Name="BackgroundTintSwatch" HorizontalAlignment="Right" Classes="icon-button" ToolTip.Tip="Background color swatches" AutomationProperties.Name="Background color swatches">
+                <Border x:Name="BackgroundTintPreview" Width="15" Height="15" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" />
+              </Button>
+            </Grid>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="3">
+            <TextBlock Text="Text tint" Classes="muted" />
+            <Grid>
+              <TextBox x:Name="ForegroundTint" Classes="studio-input studio-search" PlaceholderText="#1E1E1E" MaxLength="7" Padding="8,0,29,0" />
+              <Button x:Name="ForegroundTintSwatch" HorizontalAlignment="Right" Classes="icon-button" ToolTip.Tip="Text color swatches" AutomationProperties.Name="Text color swatches">
+                <Border x:Name="ForegroundTintPreview" Width="15" Height="15" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" />
+              </Button>
+            </Grid>
+          </StackPanel>
+        </Grid>
+        <Button x:Name="SavePreset" Classes="preset-action" Height="30" Margin="0,5,0,10" HorizontalAlignment="Stretch" Content="+ Save Custom Preset" />
+        <Separator />
+        <StackPanel x:Name="RulerSettings" IsVisible="False" Spacing="3">
+          <TextBlock Text="Reading ruler" Classes="section" />
+          <TextBlock Text="Guide height" Classes="muted" />
+          <Slider x:Name="RulerHeight" Minimum="8" Maximum="70" Value="18" AutomationProperties.Name="Reading guide height" />
+          <TextBlock Text="Guide opacity" Classes="muted" />
+          <Slider x:Name="RulerOpacity" Minimum=".06" Maximum=".65" Value=".25" AutomationProperties.Name="Reading guide opacity" />
+        </StackPanel>
+        <TextBlock Text="Active tool" Classes="section" />
+        <TextBlock x:Name="ToolInfo" Classes="muted" TextWrapping="Wrap" />
+        <StackPanel x:Name="InkProperties" IsVisible="False" Spacing="5">
+          <WrapPanel x:Name="InspectorSwatches" ItemSpacing="5" />
+          <TextBlock x:Name="WidthLabel" Classes="muted" />
+          <Slider x:Name="InkWidth" AutomationProperties.Name="Stroke thickness" Minimum="1" Maximum="12" Value="3" />
+          <TextBlock x:Name="OpacityLabel" Classes="muted" />
+          <Slider x:Name="InkOpacity" AutomationProperties.Name="Ink opacity" Minimum=".05" Maximum="1" Value="1" />
+        </StackPanel>
+        <Separator />
+        <TextBlock Text="Document actions" Classes="section" />
+        <Button x:Name="SaveInk" Classes="quiet" Content="Save annotations" />
+        <Button x:Name="InspectorExport" Classes="quiet" Content="Export flattened PDF…" />
+        <Button x:Name="CopyPage" Classes="quiet" Content="Copy page text" />
+        <Button x:Name="MetadataButton" Classes="ghost" Content="Document metadata and fonts…" />
+        <Button x:Name="StudyDeck" Classes="ghost" Content="Export Study Deck (.md / .csv)…" />
+        <Button x:Name="StudyExport" Classes="ghost" Content="Export study notes…" />
+        <Button x:Name="Fullscreen" Classes="quiet" Content="Toggle fullscreen  F11" />
+      </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>

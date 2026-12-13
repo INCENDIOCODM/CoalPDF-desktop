@@ -1,0 +1,286 @@
+name: CoalPDF release
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore, build, and test
+        shell: bash
+        run: |
+          dotnet restore
+          dotnet build --no-restore -c Release
+          dotnet test --no-build -c Release
+
+  package:
+    name: Package ${{ matrix.name }}
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            rid: linux-x64
+            name: CoalPDF-linux-x64
+            installer: CoalPDF-linux-x64.deb
+            extension: tar.gz
+          - os: ubuntu-24.04
+            rid: linux-arm64
+            name: CoalPDF-linux-arm64
+            installer: CoalPDF-linux-arm64.deb
+            extension: tar.gz
+          - os: macos-15
+            rid: osx-arm64
+            name: CoalPDF-osx-arm64
+            installer: CoalPDF-osx-arm64.dmg
+            extension: tar.gz
+          - os: macos-15
+            rid: osx-x64
+            name: CoalPDF-osx-x64
+            installer: CoalPDF-osx-x64.dmg
+            extension: tar.gz
+          - os: windows-latest
+            rid: win-x64
+            name: CoalPDF-win-x64
+            installer: CoalPDF-win-x64-setup.exe
+            extension: zip
+          - os: windows-latest
+            rid: win-arm64
+            name: CoalPDF-win-arm64
+            installer: CoalPDF-win-arm64-setup.exe
+            extension: zip
+          - os: windows-latest
+            rid: win-x64
+            name: CoalPDF-win-x64-portable
+            extension: zip
+            portable: true
+    env:
+      RID: ${{ matrix.rid }}
+      PACKAGE: ${{ matrix.name }}
+      PORTABLE: ${{ matrix.portable || false }}
+      INSTALLER: ${{ matrix.installer }}
+      INSTALLER_VERSION: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Set tagged installer version
+        if: github.ref_type == 'tag' && !matrix.portable
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$RELEASE_TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            printf 'INSTALLER_VERSION=%s\n' "$version" >> "$GITHUB_ENV"
+            # Stable Debian packages must supersede the earlier 1.0.<run> builds.
+            printf 'DEB_VERSION=1:%s\n' "$version" >> "$GITHUB_ENV"
+          fi
+      - name: Publish self-contained application
+        shell: bash
+        run: |
+          options=()
+          if [[ "$PORTABLE" == true ]]; then
+            options+=(-p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true)
+          fi
+          dotnet publish src/CoalPDF.Desktop -c Release -r "$RID" --self-contained true \
+            -p:DebugType=none -p:DebugSymbols=false -o "publish/$PACKAGE" "${options[@]}"
+      - name: Check native libraries and archive Unix build
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          dir="publish/$PACKAGE"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            core=libcoreclr.so
+            native=(libpdfium.so libSkiaSharp.so libHarfBuzzSharp.so)
+            platform=Avalonia.X11.dll
+            if [[ "$RID" == linux-arm64 ]]; then arch=aarch64; else arch=x86-64; fi
+            for library in CoalPDF "$core" "${native[@]}"; do
+              test -s "$dir/$library"
+              file -b "$dir/$library" | grep -F "$arch"
+            done
+          else
+            core=libcoreclr.dylib
+            native=(libpdfium.dylib libSkiaSharp.dylib libHarfBuzzSharp.dylib libAvaloniaNative.dylib)
+            platform=Avalonia.Native.dll
+            if [[ "$RID" == osx-arm64 ]]; then arch=arm64; else arch=x86_64; fi
+            for library in CoalPDF "$core" "${native[@]}"; do
+              test -s "$dir/$library"
+              if ! lipo "$dir/$library" -verify_arch "$arch"; then
+                lipo -info "$dir/$library"
+                exit 1
+              fi
+            done
+          fi
+          test -s "$dir/$platform"
+          test -x "$dir/CoalPDF"
+          mkdir -p release
+          COPYFILE_DISABLE=1 tar -czf "release/$PACKAGE.tar.gz" -C publish "$PACKAGE"
+          tar -tzf "release/$PACKAGE.tar.gz" > /dev/null
+      - name: Check native libraries and archive Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path publish $env:PACKAGE
+          Add-Type -AssemblyName System.Reflection.Metadata
+          $archive = Join-Path release "$env:PACKAGE.zip"
+          New-Item -ItemType Directory -Force release | Out-Null
+
+          $machine = if ($env:RID -eq 'win-arm64') { 'Arm64' } else { 'Amd64' }
+          $native = @('CoalPDF.exe')
+          if ($env:PORTABLE -eq 'true') {
+            $entries = @(Get-ChildItem -LiteralPath $dir -Force)
+            if ($entries.Count -ne 1 -or $entries[0].Name -ne 'CoalPDF.exe' -or $entries[0].PSIsContainer) {
+              throw 'The portable publish must consist of exactly one CoalPDF.exe.'
+            }
+          } else {
+            $native += 'coreclr.dll', 'pdfium.dll', 'libSkiaSharp.dll', 'libHarfBuzzSharp.dll', 'av_libglesv2.dll'
+            Get-Item -LiteralPath (Join-Path $dir 'Avalonia.Win32.dll') -ErrorAction Stop | Out-Null
+            Get-ChildItem -LiteralPath $dir -Recurse -File -Filter '*.pdb' | Remove-Item
+          }
+
+          foreach ($name in $native) {
+            $path = (Resolve-Path -LiteralPath (Join-Path $dir $name)).Path
+            $stream = [IO.File]::OpenRead($path)
+            $pe = [System.Reflection.PortableExecutable.PEReader]::new($stream)
+            try {
+              if ($pe.PEHeaders.CoffHeader.Machine.ToString() -ne $machine) {
+                throw "$name is not a $machine binary."
+              }
+            } finally {
+              $pe.Dispose()
+            }
+          }
+
+          if ($env:PORTABLE -eq 'true') {
+            Compress-Archive -LiteralPath (Join-Path $dir 'CoalPDF.exe') -DestinationPath $archive
+          } else {
+            Compress-Archive -LiteralPath $dir -DestinationPath $archive
+          }
+      - name: Build Debian package
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash packaging/linux-deb.sh "publish/$PACKAGE" "release/$INSTALLER" "${DEB_VERSION:-$INSTALLER_VERSION}" "$RID"
+      - name: Build macOS application disk image
+        if: runner.os == 'macOS'
+        shell: bash
+        run: bash packaging/macos-dmg.sh "publish/$PACKAGE" "release/$INSTALLER" "$INSTALLER_VERSION"
+      - name: Build Windows setup executable
+        if: runner.os == 'Windows' && !matrix.portable
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path -LiteralPath $compiler)) {
+            $compiler = (Get-Command ISCC.exe -ErrorAction Stop).Source
+          }
+          $publish = (Resolve-Path "publish/$env:PACKAGE").Path
+          $release = (Resolve-Path release).Path
+          $setupName = [IO.Path]::GetFileNameWithoutExtension($env:INSTALLER)
+          $arch = if ($env:RID -eq 'win-arm64') { 'arm64' } else { 'x64os' }
+          & $compiler "/DPublishDir=$publish" "/DOutputDir=$release" "/DSetupName=$setupName" `
+            "/DAppVersion=$env:INSTALLER_VERSION" "/DTargetArch=$arch" 'packaging/windows.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Item "release/$env:INSTALLER" -ErrorAction Stop | Out-Null
+      - name: Smoke test Windows x64 setup and uninstall
+        if: matrix.rid == 'win-x64' && !matrix.portable
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path "release/$env:INSTALLER").Path
+          $installDir = Join-Path $env:RUNNER_TEMP 'CoalPDF installer smoke test'
+          $setupArguments = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="{0}"' -f $installDir))
+          $install = Start-Process -FilePath $setup -ArgumentList $setupArguments -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Setup exited with code $($install.ExitCode)." }
+          $app = Join-Path $installDir 'CoalPDF.exe'
+          Get-Item $app, (Join-Path $installDir 'pdfium.dll') -ErrorAction Stop | Out-Null
+          $uninstaller = Join-Path $installDir 'unins000.exe'
+          $remove = Start-Process -FilePath $uninstaller -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($remove.ExitCode -ne 0 -or (Test-Path -LiteralPath $app)) {
+            throw 'The Windows uninstall smoke test failed.'
+          }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: release/${{ matrix.name }}.${{ matrix.extension }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: matrix.installer
+        with:
+          name: ${{ matrix.name }}-installer
+          path: release/${{ matrix.installer }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: CoalPDF-*
+          path: release
+          merge-multiple: true
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          create_options=()
+          if [[ "$REF_TYPE" == tag ]]; then
+            tag="$REF_NAME"
+            title="CoalPDF $tag"
+            create_options+=(--verify-tag)
+          else
+            tag="build-$COMMIT"
+            title="CoalPDF ${COMMIT:0:12}"
+            create_options+=(--target "$COMMIT")
+          fi
+
+          latest=false
+          if [[ "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')" == "$COMMIT" ]]; then
+            latest=true
+          fi
+          shopt -s nullglob
+          assets=(release/*.exe release/*.deb release/*.dmg release/*.zip release/*.tar.gz)
+          (( ${#assets[@]} > 0 ))
+          assets+=(LICENSE)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+            if [[ "$latest" == true ]]; then
+              gh release edit "$tag" --latest
+            fi
+          else
+            gh release create "$tag" "${assets[@]}" "${create_options[@]}" \
+              --title "$title" --generate-notes --latest="$latest"
+          fi

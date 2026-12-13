@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.Views.Chrome.StatusBarView" UseLayoutRounding="True">
+  <UserControl.Styles>
+    <Style Selector="StackPanel.reader-status TextBlock">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="LineHeight" Value="16" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="StackPanel.reader-status TextBlock.status-dot">
+      <Setter Property="Margin" Value="8,0" />
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+    <Style Selector="StackPanel.reader-status Button, StackPanel.reader-status ToggleButton">
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="Padding" Value="3,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Border Classes="chrome status-chrome">
+    <Grid ColumnDefinitions="Auto,*,Auto" Margin="7,0">
+      <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+        <Button x:Name="PreviousButton" Classes="compact quiet" Content="‹" ToolTip.Tip="Previous page" />
+        <TextBox x:Name="PageBox" Classes="studio-input page-jump" Width="37" Text="1" ToolTip.Tip="Enter a page number" />
+        <Button x:Name="PageCount" Classes="compact quiet" Content="/ 0" ToolTip.Tip="Document statistics and reading progress" />
+        <Button x:Name="NextButton" Classes="compact quiet" Content="›" ToolTip.Tip="Next page" />
+        <Border Classes="tool-divider" />
+        <Button x:Name="ZoomOut" Classes="compact quiet" Content="−" ToolTip.Tip="Zoom out" />
+        <Slider x:Name="ZoomSlider" Classes="studio-slider zoom-slider" Minimum="25" Maximum="500" Value="100"
+                Width="79" SmallChange="5" LargeChange="25" AutomationProperties.Name="Zoom percentage" />
+        <Button x:Name="ZoomIn" Classes="compact quiet" Content="+" ToolTip.Tip="Zoom in" />
+      </StackPanel>
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Border Classes="layout-pill">
+            <StackPanel Orientation="Horizontal" Spacing="1">
+              <ToggleButton x:Name="SingleLayout" Classes="compact quiet" Content="Single" IsChecked="True" />
+              <ToggleButton x:Name="BookToggle" Classes="compact" Content="Book" />
+              <ToggleButton x:Name="SplitToggle" Classes="compact" Content="Split" />
+              <ToggleButton x:Name="ContinuousButton" Classes="compact" Content="Continuous" />
+            </StackPanel>
+          </Border>
+          <ToggleButton x:Name="CoverToggle" Classes="compact" Content="Cover" IsVisible="False" IsChecked="True"
+                        ToolTip.Tip="Keep the cover page on its own" />
+          <Button x:Name="FitWidth" Classes="compact quiet" Content="Fit width" />
+          <Button x:Name="FitPage" Classes="compact quiet" Content="Fit page" />
+          <Button x:Name="MoreButton" Classes="compact quiet" Content="More ▾" />
+        </StackPanel>
+      </ScrollViewer>
+      <StackPanel Grid.Column="2" Classes="reader-status" Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock x:Name="ReaderStatus" Classes="muted" Text="Smart dark: ON" />
+        <TextBlock Classes="status-dot" Text="•" />
+        <ToggleButton x:Name="AutoScrollButton" Classes="compact" ToolTip.Tip="Auto-scroll (Alt+S)" AutomationProperties.Name="Auto-scroll">
+          <TextBlock Text="Auto" />
+        </ToggleButton>
+        <TextBlock Classes="status-dot" Text="•" />
+        <Button x:Name="AutoSpeedButton" Classes="compact" ToolTip.Tip="Auto-scroll speed" AutomationProperties.Name="Auto-scroll speed">
+          <TextBlock x:Name="AutoSpeedLabel" Text="1.0×" />
+        </Button>
+        <TextBlock Classes="status-dot" Text="•" />
+        <Button x:Name="TimerButton" Classes="compact" ToolTip.Tip="Pomodoro and reading statistics" AutomationProperties.Name="Focus timer">
+          <TextBlock x:Name="TimerLabel" Text="Focus" />
+        </Button>
+        <TextBlock Classes="status-dot" Text="•" />
+        <TextBlock x:Name="Status" Classes="muted" Text="Ready" Width="123" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

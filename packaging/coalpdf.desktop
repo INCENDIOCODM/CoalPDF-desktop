@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CoalPDF
+Comment=Read and annotate PDF documents
+Exec=coalpdf %F
+Icon=coalpdf
+Terminal=false
+Categories=Office;Viewer;
+MimeType=application/pdf;

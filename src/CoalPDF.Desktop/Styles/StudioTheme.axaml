@@ -1,0 +1,110 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Assets/StudioIcons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <SolidColorBrush x:Key="TitleBrush">#1B2228</SolidColorBrush>
+      <SolidColorBrush x:Key="RibbonBrush">#23292E</SolidColorBrush>
+      <SolidColorBrush x:Key="RailBrush">#1B2227</SolidColorBrush>
+      <SolidColorBrush x:Key="StatusBrush">#252B30</SolidColorBrush>
+      <SolidColorBrush x:Key="BrandBrush">#2796A9</SolidColorBrush>
+      <SolidColorBrush x:Key="TabBrush">#252C32</SolidColorBrush>
+      <SolidColorBrush x:Key="ReaderSelectionBrush">#30363B</SolidColorBrush>
+      <SolidColorBrush x:Key="GradingFillBrush">#A3A8AC</SolidColorBrush>
+      <SolidColorBrush x:Key="GradingTrackBrush">#3C4247</SolidColorBrush>
+      <SolidColorBrush x:Key="GradingThumbBrush">#A9ADB0</SolidColorBrush>
+      <SolidColorBrush x:Key="CanvasBrush">#1C2328</SolidColorBrush>
+      <SolidColorBrush x:Key="DockBrush">#252A2F</SolidColorBrush>
+      <SolidColorBrush x:Key="RaisedBrush">#2D3338</SolidColorBrush>
+      <SolidColorBrush x:Key="DividerBrush">#363D43</SolidColorBrush>
+      <SolidColorBrush x:Key="BorderSubtleBrush">#363D43</SolidColorBrush>
+      <SolidColorBrush x:Key="HoverBrush">#2D3338</SolidColorBrush>
+      <SolidColorBrush x:Key="AccentInkBrush">#74ACF4</SolidColorBrush>
+      <SolidColorBrush x:Key="AccentHoverBrush">#74ACF4</SolidColorBrush>
+      <SolidColorBrush x:Key="PdfBadgeBrush">#3A252A</SolidColorBrush>
+      <SolidColorBrush x:Key="PdfBadgeInkBrush">#FFA0A7</SolidColorBrush>
+      <SolidColorBrush x:Key="AccentLabelBrush">#FFFFFF</SolidColorBrush>
+      <SolidColorBrush x:Key="DangerBrush">#C42B1C</SolidColorBrush>
+      <SolidColorBrush x:Key="AccentBrush">#5A99EB</SolidColorBrush>
+      <SolidColorBrush x:Key="ActiveBrush">#273A4B</SolidColorBrush>
+      <SolidColorBrush x:Key="TextBrush">#F0F1F2</SolidColorBrush>
+      <SolidColorBrush x:Key="MutedBrush">#BEC3C8</SolidColorBrush>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="Button, ToggleButton">
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+  <Style Selector="PathIcon.studio-icon">
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </Style>
+  <Style Selector="TextBox.studio-input">
+    <Setter Property="UseLayoutRounding" Value="True" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource ActiveBrush}" />
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource MutedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="StudioInputBorder" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*">
+            <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center" />
+            <ScrollViewer x:Name="PART_ScrollViewer" Grid.Column="1" VerticalAlignment="Center"
+                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+              <Grid>
+                <TextBlock Name="PART_Placeholder" IsHitTestVisible="False"
+                           Foreground="{TemplateBinding PlaceholderForeground}" Text="{TemplateBinding PlaceholderText}"
+                           TextAlignment="{TemplateBinding TextAlignment}" VerticalAlignment="Center">
+                  <TextBlock.IsVisible>
+                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                      <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                      <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                    </MultiBinding>
+                  </TextBlock.IsVisible>
+                </TextBlock>
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}"
+                               CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}" CaretIndex="{TemplateBinding CaretIndex}"
+                               SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}"
+                               TextAlignment="{TemplateBinding TextAlignment}" LineHeight="{TemplateBinding LineHeight}"
+                               LetterSpacing="{TemplateBinding LetterSpacing}" SelectionBrush="{TemplateBinding SelectionBrush}"
+                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                               CaretBrush="{TemplateBinding CaretBrush}" VerticalAlignment="Center" />
+              </Grid>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TextBox.studio-input:focus /template/ Border#StudioInputBorder">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="TextBox.studio-search">
+    <Setter Property="Height" Value="28" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="TextBox.page-jump">
+    <Setter Property="Height" Value="24" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="MinWidth" Value="38" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="TextAlignment" Value="Center" />
+  </Style>
+  <FluentTheme>
+    <FluentTheme.Palettes>
+      <ColorPaletteResources x:Key="Dark" Accent="#5A99EB" />
+    </FluentTheme.Palettes>
+  </FluentTheme>
+</Styles>

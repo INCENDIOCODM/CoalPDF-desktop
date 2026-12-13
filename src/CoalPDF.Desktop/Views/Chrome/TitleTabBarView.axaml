@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.Views.Chrome.TitleTabBarView">
+  <Border x:Name="TitleBar" Height="44" Classes="chrome">
+    <DockPanel Margin="14,0,5,0">
+      <StackPanel x:Name="CaptionButtons" DockPanel.Dock="Right" Orientation="Horizontal" IsVisible="False" VerticalAlignment="Center">
+        <Button x:Name="MinimizeWindow" Classes="caption ghost" AutomationProperties.Name="Minimize">
+          <PathIcon Width="12" Height="12" Data="M0,6 H12 V7 H0 Z" />
+        </Button>
+        <Button x:Name="MaximizeWindow" Classes="caption ghost" AutomationProperties.Name="Maximize or restore">
+          <PathIcon x:Name="MaximizeIcon" Width="11" Height="11" Data="F0 M0,0 H12 V12 H0 Z M1,1 H11 V11 H1 Z" />
+        </Button>
+        <Button x:Name="CloseWindow" Classes="caption close-caption ghost" AutomationProperties.Name="Close window">
+          <PathIcon Width="12" Height="12" Data="M0,1 L1,0 6,5 11,0 12,1 7,6 12,11 11,12 6,7 1,12 0,11 5,6 Z" />
+        </Button>
+      </StackPanel>
+      <Grid ColumnDefinitions="*,Auto,*" ClipToBounds="True">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,10,0">
+          <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Margin="2,0,16,0">
+            <Image Source="/Assets/CoalPDF.png" Width="20" Height="20" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <TextBlock Text="CoalPDF" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
+          </StackPanel>
+          <ListBox x:Name="Tabs" Grid.Column="1" Classes="tabs" AutoScrollToSelectedItem="True" VerticalAlignment="Center"
+                   ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          </ListBox>
+          <Button x:Name="OpenButton" Grid.Column="2" Classes="icon-button" Content="+"
+                  ToolTip.Tip="New tab · Open PDF (Ctrl+O)" AutomationProperties.Name="Open PDF" VerticalAlignment="Center" />
+        </Grid>
+        <TextBox x:Name="SearchBox" Grid.Column="1" Classes="studio-input studio-search global-search" Width="222"
+                 CornerRadius="8" PlaceholderText="Search PDF (Ctrl+F)" ToolTip.Tip="Search PDF (Ctrl+F)">
+          <TextBox.InnerLeftContent>
+            <Path Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.5" Stroke="{DynamicResource MutedBrush}"
+                  Margin="0,0,7,0" Data="M10,5.5 A4.5,4.5 0 1 1 1,5.5 A4.5,4.5 0 1 1 10,5.5 M8.8,8.8 L13,13" />
+          </TextBox.InnerLeftContent>
+        </TextBox>
+        <Border Grid.Column="2" ClipToBounds="True">
+          <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button x:Name="PaletteButton" Classes="title-action" ToolTip.Tip="Commands (Ctrl+K)" AutomationProperties.Name="Commands">
+              <StackPanel Classes="title-action-content"><PathIcon Data="{StaticResource CommandsIcon}" Width="15" Height="15" /><TextBlock Classes="title-action-label" Text="Commands" /></StackPanel>
+            </Button>
+            <Button x:Name="RecentButton" Classes="title-action" ToolTip.Tip="Recent PDFs" AutomationProperties.Name="Recent PDFs">
+              <StackPanel Classes="title-action-content"><PathIcon Data="{StaticResource RecentIcon}" Width="15" Height="15" /><TextBlock Classes="title-action-label" Text="Recent" /></StackPanel>
+            </Button>
+            <Border Classes="tool-divider" />
+            <Button x:Name="SettingsButton" Classes="icon-button" Width="30" ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
+              <PathIcon Data="{StaticResource GearIcon}" Width="14" Height="14" />
+            </Button>
+            <Button x:Name="HelpButton" Classes="icon-button" Width="30" ToolTip.Tip="Keyboard shortcuts" AutomationProperties.Name="Keyboard shortcuts">
+              <PathIcon Data="{StaticResource HelpIcon}" Width="15" Height="15" />
+            </Button>
+            <Button x:Name="ThemeStudioButton" Classes="title-action title-pill" ToolTip.Tip="Theme Studio" AutomationProperties.Name="Theme Studio">
+              <StackPanel Classes="title-action-content"><PathIcon Data="{StaticResource ThemeIcon}" Width="15" Height="15" /><TextBlock Classes="title-action-label" Text="Theme Studio" /></StackPanel>
+            </Button>
+            <ToggleButton x:Name="FiltersButton" Classes="title-action title-pill" IsChecked="True"
+                          AutomationProperties.Name="Inspector" ToolTip.Tip="Inspector">
+              <StackPanel Classes="title-action-content"><PathIcon Data="{StaticResource InspectorIcon}" Width="15" Height="15" /><TextBlock Classes="title-action-label" Text="Inspector" /></StackPanel>
+            </ToggleButton>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </DockPanel>
+  </Border>
+</UserControl>

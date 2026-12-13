@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:CoalPDF.Desktop.Controls"
+             x:Class="CoalPDF.Desktop.Views.Viewport.PdfWorkspaceView">
+  <Grid Background="{DynamicResource CanvasBrush}">
+    <Grid x:Name="ReadingGrid" ColumnDefinitions="*,0,0">
+      <controls:ReaderPane x:Name="PrimaryPane" />
+      <Border Grid.Column="1" Background="{DynamicResource DividerBrush}" />
+      <Grid x:Name="SecondaryArea" Grid.Column="2" RowDefinitions="42,*" IsVisible="False">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="8,4" ColumnSpacing="4">
+          <ComboBox x:Name="SplitDocument" HorizontalAlignment="Stretch" />
+          <ToggleButton x:Name="SyncSplit" Grid.Column="4" Content="Sync" ToolTip.Tip="Synchronize document scroll positions" />
+          <Button x:Name="SplitPrevious" Grid.Column="1" Classes="quiet" Content="‹" ToolTip.Tip="Previous split page" />
+          <TextBlock x:Name="SplitPageCount" Grid.Column="2" Classes="muted" VerticalAlignment="Center" />
+          <Button x:Name="SplitNext" Grid.Column="3" Classes="quiet" Content="›" ToolTip.Tip="Next split page" />
+        </Grid>
+        <controls:ReaderPane x:Name="SecondaryPane" Grid.Row="1" />
+      </Grid>
+    </Grid>
+    <ListBox x:Name="OrganizerPages" Classes="organizer" IsVisible="False" />
+    <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+      <Border Width="64" Height="70" CornerRadius="10" Background="{DynamicResource RaisedBrush}"
+              BorderBrush="{DynamicResource DividerBrush}" BorderThickness="1" HorizontalAlignment="Center">
+        <Path Data="{StaticResource DocumentIcon}" Stroke="{DynamicResource AccentBrush}" StrokeThickness="2"
+              Width="29" Height="35" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <TextBlock Text="Open a PDF" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Text="Drop a file here or browse your files." Classes="muted" HorizontalAlignment="Center" />
+      <Button x:Name="EmptyOpen" Classes="accent" Content="Browse files" HorizontalAlignment="Center" />
+    </StackPanel>
+  </Grid>
+</UserControl>
