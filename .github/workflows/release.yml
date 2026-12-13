@@ -69,7 +69,7 @@ jobs:
             extension: zip
           - os: windows-latest
             rid: win-x64
-            name: CoalPDF-win-x64-portable
+            name: CoalPDF-Desktop-win-x64-portable
             extension: zip
             portable: true
     env:
@@ -84,7 +84,7 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Set tagged installer version
-        if: github.ref_type == 'tag' && !matrix.portable
+        if: github.ref_type == 'tag'
         shell: bash
         env:
           RELEASE_TAG: ${{ github.ref_name }}
@@ -92,8 +92,9 @@ jobs:
           if [[ "$RELEASE_TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
             version="${BASH_REMATCH[1]}"
             printf 'INSTALLER_VERSION=%s\n' "$version" >> "$GITHUB_ENV"
-            # Stable Debian packages must supersede the earlier 1.0.<run> builds.
-            printf 'DEB_VERSION=1:%s\n' "$version" >> "$GITHUB_ENV"
+            # The 1.0.0 reset must supersede the earlier Debian 1:1.0.1 package.
+            printf 'DEB_VERSION=2:%s\n' "$version" >> "$GITHUB_ENV"
+            printf 'VELOPACK_RELEASE=true\n' >> "$GITHUB_ENV"
           fi
       - name: Publish self-contained application
         shell: bash
@@ -103,7 +104,7 @@ jobs:
             options+=(-p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true)
           fi
           dotnet publish src/CoalPDF.Desktop -c Release -r "$RID" --self-contained true \
-            -p:DebugType=none -p:DebugSymbols=false -o "publish/$PACKAGE" "${options[@]}"
+            -p:Version="$INSTALLER_VERSION" -p:DebugType=none -p:DebugSymbols=false -o "publish/$PACKAGE" "${options[@]}"
       - name: Check native libraries and archive Unix build
         if: runner.os != 'Windows'
         shell: bash
@@ -183,7 +184,7 @@ jobs:
       - name: Build macOS application disk image
         if: runner.os == 'macOS'
         shell: bash
-        run: bash packaging/macos-dmg.sh "publish/$PACKAGE" "release/$INSTALLER" "$INSTALLER_VERSION"
+        run: bash packaging/macos-dmg.sh "publish/$PACKAGE" "release/$INSTALLER" "$INSTALLER_VERSION" publish/CoalPDF.icns
       - name: Build Windows setup executable
         if: runner.os == 'Windows' && !matrix.portable
         shell: pwsh
@@ -216,6 +217,41 @@ jobs:
           if ($remove.ExitCode -ne 0 -or (Test-Path -LiteralPath $app)) {
             throw 'The Windows uninstall smoke test failed.'
           }
+      - name: Package with Velopack
+        if: env.VELOPACK_RELEASE == 'true' && !matrix.portable
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/velopack.sh
+      - name: Smoke test Velopack Windows x64 setup
+        if: env.VELOPACK_RELEASE == 'true' && matrix.rid == 'win-x64' && !matrix.portable
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path "velopack/CoalPDF-$env:RID-Velopack-Setup.exe").Path
+          $root = Join-Path $env:RUNNER_TEMP 'CoalPDF Velopack smoke test'
+          $setupArguments = @('--silent', '--installto', ('"{0}"' -f $root))
+          $install = Start-Process -FilePath $setup -ArgumentList $setupArguments -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Velopack setup exited with code $($install.ExitCode)." }
+          $app = Join-Path $root 'current/CoalPDF.exe'
+          $updater = Join-Path $root 'Update.exe'
+          Get-Item $app, $updater, (Join-Path $root 'current/pdfium.dll'), (Join-Path $root 'current/sq.version') -ErrorAction Stop | Out-Null
+          if (Test-Path (Join-Path $root '.portable')) { throw 'The Velopack installation is marked portable.' }
+          $remove = Start-Process -FilePath $updater -ArgumentList '--uninstall', '--silent' -Wait -PassThru
+          if ($remove.ExitCode -ne 0 -or (Test-Path $app)) { throw 'Velopack uninstall failed.' }
+      - uses: actions/upload-artifact@v7
+        if: env.VELOPACK_RELEASE == 'true' && !matrix.portable
+        with:
+          name: CoalPDF-${{ matrix.rid }}-velopack
+          path: |
+            velopack/*.nupkg
+            velopack/releases.*.json
+            velopack/*.exe
+            velopack/*.pkg
+            velopack/*.AppImage
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
@@ -264,15 +300,16 @@ jobs:
           else
             tag="build-$COMMIT"
             title="CoalPDF ${COMMIT:0:12}"
-            create_options+=(--target "$COMMIT")
+            create_options+=(--target "$COMMIT" --prerelease)
           fi
 
           latest=false
-          if [[ "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')" == "$COMMIT" ]]; then
+          if [[ "$REF_TYPE" == tag && "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')" == "$COMMIT" ]]; then
             latest=true
           fi
           shopt -s nullglob
-          assets=(release/*.exe release/*.deb release/*.dmg release/*.zip release/*.tar.gz)
+          assets=(release/*.exe release/*.deb release/*.dmg release/*.zip release/*.tar.gz
+            release/*.AppImage release/*.pkg release/*.nupkg release/releases.*.json)
           (( ${#assets[@]} > 0 ))
           assets+=(LICENSE)
           if gh release view "$tag" >/dev/null 2>&1; then

@@ -16,6 +16,9 @@ public sealed record ReaderSettings
     public string? LightAppTheme { get; init; }
     public string? DarkAppTheme { get; init; }
     public bool SyncPdfWithAppTheme { get; init; }
+    public bool AutoCheckForUpdates { get; init; } = true;
+    public bool AutoDownloadUpdates { get; init; } = true;
+    public DateTimeOffset? LastUpdateCheckUtc { get; init; }
 }
 
 public sealed class SettingsService(string directory, string? legacyDirectory = null)

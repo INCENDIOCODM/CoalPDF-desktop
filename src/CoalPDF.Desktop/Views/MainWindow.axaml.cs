@@ -57,7 +57,7 @@ public sealed partial class MainWindow : Window
         };
         Opened += OnOpened;
         Opened += (_, _) => ToolbarIcons.Apply(Chrome, Ribbon, StatusBar);
-        Closing += (_, _) => SaveSettings();
+        WireUpdates();
         AddHandler(KeyDownEvent, OnShortcut, RoutingStrategies.Tunnel);
         AddHandler(PointerPressedEvent, OnReadingPointerPressed, RoutingStrategies.Tunnel);
         DragDrop.SetAllowDrop(this, true);
