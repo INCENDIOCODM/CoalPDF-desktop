@@ -302,7 +302,7 @@ public sealed partial class MainWindow
         var commands = new List<PaletteCommand>();
         void Add(string name, Action action) => commands.Add(new(name, () => { action(); return Task.CompletedTask; }));
         commands.AddRange([
-            new("Open PDF", PickFiles), new("Export flattened PDF", Export), new("Export study notes to Markdown", ExportStudyNotes),
+            new("Check for updates", ShowUpdates), new("Open PDF", PickFiles), new("Export flattened PDF", Export), new("Export study notes to Markdown", ExportStudyNotes),
             new("Export Study Deck", ExportStudyDeck), new("Document metadata and fonts", ShowMetadata), new("Copy page text", CopyPageText),
             new("Extract page", () => OrganizePage(true)), new("Delete page from copy", () => OrganizePage(false)),
             new("Merge PDF", MergePdf), new("Save organized copy", SaveOrganizedCopy)

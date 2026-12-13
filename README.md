@@ -51,7 +51,7 @@
 
 Download the installer for your platform from the [latest GitHub release](https://github.com/INCENDIOCODM/CoalPDF-desktop/releases/latest).
 
-- **Windows** — Run the `-setup.exe` for x64 or ARM64. Setup installs CoalPDF for your account and adds it to the Start menu. Uninstall from **Settings → Apps → Installed apps**.
+- **Windows** — Run the `-Velopack-Setup.exe` for x64 or ARM64 to enable in-app updates. The legacy `-setup.exe` remains available for manual upgrades. Both install CoalPDF for your account. Uninstall from **Settings → Apps → Installed apps**.
 - **Debian or Ubuntu** — Install the matching `.deb` with `sudo apt install ./CoalPDF-linux-x64.deb` on x64 or `sudo apt install ./CoalPDF-linux-arm64.deb` on ARM64. Open CoalPDF from the app menu. Remove it with `sudo apt remove coalpdf`.
 - **macOS** — Open the `.dmg` for Apple silicon or Intel and drag **CoalPDF** into **Applications**. Move it to the Trash to remove it.
 
@@ -59,7 +59,7 @@ Windows installers are unsigned. macOS app bundles are ad hoc signed and distrib
 
 ## Release downloads
 
-The **CoalPDF release** workflow runs on pushes to `main`, pushed tags, and manual runs from the **Actions** tab. It restores, builds, and tests on Linux x64, Apple silicon macOS, and Windows x64 before publishing. It uploads each package as an Actions artifact and attaches all packages to a [GitHub release](https://github.com/INCENDIOCODM/CoalPDF-desktop/releases). Tag runs use the pushed or selected tag. Branch runs use `build-<commit SHA>`.
+The **CoalPDF release** workflow runs on pushes to `main`, pushed tags, and manual runs from the **Actions** tab. It restores, builds, and tests on Linux x64, Apple silicon macOS, and Windows x64 before publishing. It uploads each package as an Actions artifact and attaches all packages to a [GitHub release](https://github.com/INCENDIOCODM/CoalPDF-desktop/releases). Tag runs use the pushed or selected tag. Branch runs publish `build-<commit SHA>` prereleases. Stable tags also publish Velopack packages and per-target update feeds.
 
 | Platform | Installer | Alternative archive |
 | --- | --- | --- |
@@ -69,11 +69,28 @@ The **CoalPDF release** workflow runs on pushes to `main`, pushed tags, and manu
 | macOS Intel | `CoalPDF-osx-x64.dmg` | `CoalPDF-osx-x64.tar.gz` |
 | Windows x64 | `CoalPDF-win-x64-setup.exe` | `CoalPDF-win-x64.zip` |
 | Windows ARM64 | `CoalPDF-win-arm64-setup.exe` | `CoalPDF-win-arm64.zip` |
-| Windows x64 portable | — | `CoalPDF-win-x64-portable.zip` |
+| Windows x64 portable | — | `CoalPDF-Desktop-win-x64-portable.zip` |
 
 Actions archives use the package name without its extension. Installer artifacts use `CoalPDF-<RID>-installer`. Actions artifacts are retained for seven days. Release packages are self-contained and include the .NET runtime, PDFium, SkiaSharp, and the required Avalonia runtime assets. The packaging jobs check the target architecture of the app executable and native libraries. Linux ARM64, macOS Intel, and Windows ARM64 are cross-published on the corresponding operating system.
 
 For the archive option, extract it and run `CoalPDF` in its extracted folder on Linux or macOS, or `CoalPDF.exe` on Windows. Keep the other files alongside the executable in standard packages. The Windows x64 portable ZIP contains only `CoalPDF.exe`, which extracts its bundled native libraries when it runs.
+
+## Updates
+
+In a Velopack-managed Windows install, CoalPDF checks GitHub Releases shortly after startup and every four hours while it is open. **Settings → Check for updates** and the command palette offer a manual check, independent preferences for checking and downloading, and the last check time.
+
+A downloaded update adds **Restart to update** to the status bar. CoalPDF saves your reading session and lets Velopack apply the update after the app exits normally. Finish active dialogs and save any organized-page drafts before restarting. A normal close applies a ready update without reopening CoalPDF.
+
+| Target | Velopack download |
+| --- | --- |
+| Windows x64 | `CoalPDF-win-x64-Velopack-Setup.exe` |
+| Windows ARM64 | `CoalPDF-win-arm64-Velopack-Setup.exe` |
+| macOS Apple silicon / Intel | `CoalPDF-osx-arm64-Setup.pkg` / `CoalPDF-osx-x64-Setup.pkg` |
+| Linux x64 / ARM64 | `CoalPDF-linux-x64.AppImage` / `CoalPDF-linux-arm64.AppImage` |
+
+Velopack reports its Linux AppImages and macOS bundles as portable. Replace those downloads manually, as with Debian, disk image, legacy Windows, and standalone archive builds. The `releases.<RID>.json` files and `.nupkg` packages serve as the update feed. A tagged build creates a delta when a compatible earlier full package is available. The first Velopack release supplies full packages.
+
+The update source defaults to the CoalPDF GitHub repository. Set `COALPDF_UPDATE_REPOSITORY` to a GitHub HTTPS URL or `owner/repository` to point a build at a different feed. A private feed requires a user-provided, read-only GitHub token in `COALPDF_UPDATE_GITHUB_TOKEN`. CoalPDF reads it from the process environment and never stores it in settings.
 
 ## Workspace and navigation
 

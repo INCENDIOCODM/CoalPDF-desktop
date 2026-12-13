@@ -22,6 +22,9 @@ for size in 16 32 128 256 512; do
   sips -z "$((size * 2))" "$((size * 2))" "$icon_source" --out "$iconset/icon_${size}x${size}@2x.png" > /dev/null
 done
 iconutil -c icns "$iconset" -o "$app/Contents/Resources/CoalPDF.icns"
+if [[ $# -ge 4 ]]; then
+  cp "$app/Contents/Resources/CoalPDF.icns" "$4"
+fi
 
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

@@ -188,6 +188,7 @@ public sealed partial class MainWindow
             if (workspace.SyncPdfWithAppTheme) SetDark(!appTheme.Light);
             SaveSettings();
         });
+        AddUpdateMenuItems(menu);
         Add("Save annotations", SaveAnnotations);
         var export = new MenuItem { Header = "Export flattened PDF…" };
         export.Click += async (_, _) => await Export();

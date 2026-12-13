@@ -63,6 +63,10 @@
           <TextBlock x:Name="TimerLabel" Text="Focus" />
         </Button>
         <TextBlock Classes="status-dot" Text="•" />
+        <Button x:Name="UpdateReadyButton" Classes="compact quiet" IsVisible="False"
+                ToolTip.Tip="Restart CoalPDF to install the downloaded update">
+          <TextBlock Text="Restart to update" />
+        </Button>
         <TextBlock x:Name="Status" Classes="muted" Text="Ready" Width="123" TextTrimming="CharacterEllipsis" />
       </StackPanel>
     </Grid>

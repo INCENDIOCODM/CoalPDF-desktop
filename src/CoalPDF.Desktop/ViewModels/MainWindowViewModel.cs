@@ -25,6 +25,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public string? LightAppTheme { get; set; }
     public string? DarkAppTheme { get; set; }
     public bool SyncPdfWithAppTheme { get; set; }
+    public bool AutoCheckForUpdates { get; set; }
+    public bool AutoDownloadUpdates { get; set; }
+    public DateTimeOffset? LastUpdateCheckUtc { get; set; }
 
     public MainWindowViewModel()
     {
@@ -35,6 +38,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
         LightAppTheme = saved.LightAppTheme;
         DarkAppTheme = saved.DarkAppTheme;
         SyncPdfWithAppTheme = saved.SyncPdfWithAppTheme;
+        AutoCheckForUpdates = saved.AutoCheckForUpdates;
+        AutoDownloadUpdates = saved.AutoDownloadUpdates;
+        LastUpdateCheckUtc = saved.LastUpdateCheckUtc;
         Presets = new(ThemePresetService.BuiltIn.Concat(saved.Presets));
         Recent = new(saved.Recent);
         Bookmarks = new(saved.Bookmarks, PathComparer);
@@ -139,6 +145,9 @@ public sealed partial class MainWindowViewModel : ObservableObject
         AppTheme = AppTheme,
         LightAppTheme = LightAppTheme,
         DarkAppTheme = DarkAppTheme,
+        AutoCheckForUpdates = AutoCheckForUpdates,
+        AutoDownloadUpdates = AutoDownloadUpdates,
+        LastUpdateCheckUtc = LastUpdateCheckUtc,
         SyncPdfWithAppTheme = SyncPdfWithAppTheme
     });
 }
