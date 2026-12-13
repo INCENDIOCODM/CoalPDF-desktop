@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.Views.Sidebars.OutlineDrawerView">
+  <Grid RowDefinitions="Auto,*">
+    <Border x:Name="OutlineBadge" IsVisible="False" Margin="7,3" Padding="8,4" CornerRadius="4">
+      <TextBlock Text="Auto-generated from headings" Classes="muted" TextWrapping="Wrap" FontSize="11" />
+    </Border>
+    <TreeView x:Name="Outline" Grid.Row="1" Classes="outline-tree" ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+    <TextBlock x:Name="OutlineEmpty" Grid.Row="1" IsVisible="False" Classes="muted" Margin="9,12" TextWrapping="Wrap" />
+  </Grid>
+</UserControl>

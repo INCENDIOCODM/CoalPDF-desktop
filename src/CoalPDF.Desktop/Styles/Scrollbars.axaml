@@ -1,0 +1,65 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="True" />
+  </Style>
+  <Style Selector="ScrollBar">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Track Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+               Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+               Orientation="{TemplateBinding Orientation}"
+               DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+          <Track.DecreaseButton>
+            <RepeatButton x:Name="PART_PageUpButton" Focusable="False" Classes="scroll-page" AutomationProperties.Name="Page back" />
+          </Track.DecreaseButton>
+          <Track.IncreaseButton>
+            <RepeatButton x:Name="PART_PageDownButton" Focusable="False" Classes="scroll-page" AutomationProperties.Name="Page forward" />
+          </Track.IncreaseButton>
+          <Thumb Classes="studio-thumb" AutomationProperties.Name="Scroll position" />
+        </Track>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ScrollBar:vertical">
+    <Setter Property="Width" Value="10" />
+  </Style>
+  <Style Selector="ScrollBar:horizontal">
+    <Setter Property="Height" Value="10" />
+  </Style>
+  <Style Selector="ScrollBar:vertical /template/ Track">
+    <Setter Property="IsDirectionReversed" Value="True" />
+  </Style>
+  <Style Selector="ScrollBar:vertical /template/ Thumb">
+    <Setter Property="MinHeight" Value="18" />
+  </Style>
+  <Style Selector="ScrollBar:horizontal /template/ Thumb">
+    <Setter Property="MinWidth" Value="18" />
+  </Style>
+  <Style Selector="RepeatButton.scroll-page">
+    <Setter Property="Template">
+      <ControlTemplate><Border Background="Transparent" /></ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Thumb.studio-thumb">
+    <Setter Property="Opacity" Value="0.4" />
+    <Setter Property="Transitions">
+      <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.22" /></Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Pill" Background="{DynamicResource MutedBrush}" CornerRadius="2" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ScrollBar:vertical /template/ Thumb.studio-thumb /template/ Border#Pill">
+    <Setter Property="Margin" Value="3,0" />
+  </Style>
+  <Style Selector="ScrollBar:horizontal /template/ Thumb.studio-thumb /template/ Border#Pill">
+    <Setter Property="Margin" Value="0,3" />
+  </Style>
+  <Style Selector="ScrollBar:pointerover /template/ Thumb.studio-thumb, Thumb.studio-thumb:pressed">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+</Styles>

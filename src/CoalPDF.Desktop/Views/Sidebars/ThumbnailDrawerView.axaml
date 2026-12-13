@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:side="using:CoalPDF.Desktop.Views.Sidebars"
+             x:Class="CoalPDF.Desktop.Views.Sidebars.ThumbnailDrawerView">
+  <Border Classes="dock" BorderThickness="0,0,1,0">
+    <Grid RowDefinitions="44,Auto,*,Auto">
+      <Border Classes="chrome" Padding="14,0,10,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="DrawerTitle" FontSize="14" Text="Pages" VerticalAlignment="Center" FontWeight="SemiBold" />
+        <Button x:Name="CloseDrawer" Grid.Column="1" VerticalAlignment="Center" Classes="compact quiet" Content="×" AutomationProperties.Name="Close navigation drawer" ToolTip.Tip="Collapse drawer" />
+      </Grid>
+      </Border>
+      <TextBox x:Name="DrawerFilter" Grid.Row="1" Classes="studio-input" Margin="10,8,10,10"
+               Padding="12,7" MinHeight="32" CornerRadius="7"
+               PlaceholderText="Filter outline" IsVisible="False" />
+      <ListBox x:Name="Thumbnails" Grid.Row="2" Classes="navigation thumbnails" Margin="13,5,13,0" />
+      <side:OutlineDrawerView x:Name="OutlinePane" Grid.Row="2" IsVisible="False" />
+      <Grid x:Name="SearchPane" Grid.Row="2" RowDefinitions="Auto,*" Margin="6,2" IsVisible="False">
+        <TextBlock x:Name="SearchStatus" Classes="muted" Margin="3,4" TextWrapping="Wrap" />
+        <ListBox x:Name="SearchResults" Grid.Row="1" Classes="navigation" />
+      </Grid>
+      <Grid x:Name="BookmarkContents" Grid.Row="2" IsVisible="False" RowDefinitions="Auto,*">
+        <Button x:Name="ToggleBookmark" Classes="quiet" Content="Bookmark current page" />
+        <ListBox x:Name="BookmarkList" Grid.Row="1" Classes="navigation" />
+      </Grid>
+      <ListBox x:Name="NotesList" Grid.Row="2" Classes="navigation" IsVisible="False" />
+      <Border x:Name="MetadataCard" Grid.Row="3" Background="{DynamicResource RaisedBrush}" CornerRadius="5" Margin="7" Padding="8">
+        <TextBlock x:Name="DocumentMetadata" Classes="muted" FontSize="11" Text="No document open" TextWrapping="Wrap" />
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

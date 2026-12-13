@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StreamGeometry x:Key="DocumentIcon">M 3,2 L 23,2 L 32,11 L 32,39 L 3,39 Z M 23,2 L 23,12 L 32,12 M 10,22 L 25,22 M 10,29 L 21,29</StreamGeometry>
+  <StreamGeometry x:Key="PagesIcon">F0 M2,1 H10 L13,4 V14 H2 Z M3,2 V13 H12 V5 H9 V2 Z M4,7 H11 V8 H4 Z M4,10 H10 V11 H4 Z</StreamGeometry>
+  <StreamGeometry x:Key="OutlineIcon">M1,2 H3 V4 H1 Z M5,2 H13 V3.3 H5 Z M1,6 H3 V8 H1 Z M5,6 H13 V7.3 H5 Z M1,10 H3 V12 H1 Z M5,10 H12 V11.3 H5 Z</StreamGeometry>
+  <StreamGeometry x:Key="BookmarkIcon">F0 M3,1 H11 V13 L7,10 L3,13 Z M4,2 V11 L7,8.7 L10,11 V2 Z</StreamGeometry>
+  <StreamGeometry x:Key="NotesIcon">F0 M1,2 H13 V10 H7 L3,13 V10 H1 Z M2,3 V9 H4 V11 L6.7,9 H12 V3 Z M4,5 H10 V6 H4 Z M4,7 H8 V8 H4 Z</StreamGeometry>
+  <StreamGeometry x:Key="PenIcon">F0 M1,12 L2,8.5 L10,0.5 L13.5,4 L5.5,12 L1,13 Z M3,9 L2.4,11.6 L5,11 L11.9,4 L10,2.1 Z</StreamGeometry>
+  <StreamGeometry x:Key="OrganizeIcon">F0 M1,1 H6 V6 H1 Z M2,2 V5 H5 V2 Z M8,1 H13 V6 H8 Z M9,2 V5 H12 V2 Z M1,8 H6 V13 H1 Z M2,9 V12 H5 V9 Z M8,8 H13 V13 H8 Z M9,9 V12 H12 V9 Z</StreamGeometry>
+  <StreamGeometry x:Key="ShapesIcon">F0 M1,1 H9 V9 H1 Z M2,2 V8 H8 V2 Z M10,5 A4,4 0 1 1 9.99,5 Z M10,6 A3,3 0 1 0 10.01,6 Z</StreamGeometry>
+  <StreamGeometry x:Key="CommandsIcon">F0 M1,2 H13 V12 H1 Z M2,3 V11 H12 V3 Z M4,5 L7,7 L4,9 L3.5,8 L5.3,7 L3.5,6 Z M8,8 H10 V9 H8 Z</StreamGeometry>
+  <StreamGeometry x:Key="RecentIcon">F0 M7,1 A6,6 0 1 1 6.99,1 Z M7,2 A5,5 0 1 0 7.01,2 Z M6.5,3.5 H7.5 V6.7 L10,8.3 L9.5,9.3 L6.5,7.3 Z</StreamGeometry>
+  <StreamGeometry x:Key="GearIcon">F0 M6,0 H8 L8.4,2 L9.7,2.6 L11.4,1.4 L12.8,2.8 L11.6,4.6 L12.2,6 L14,6.3 V8.2 L12.1,8.6 L11.5,10 L12.6,11.7 L11.2,13.1 L9.5,12 L8,12.5 L7.7,14 H5.8 L5.4,12.3 L4,11.7 L2.4,12.8 L1,11.4 L2.1,9.8 L1.5,8.4 L0,8 V6 L1.7,5.5 L2.3,4 L1.1,2.4 L2.5,1 L4.2,2.1 L5.6,1.6 Z M7,4 A3,3 0 1 0 7,10 A3,3 0 1 0 7,4 Z</StreamGeometry>
+  <StreamGeometry x:Key="ThemeIcon">F0 M7,0 A7,7 0 1 1 6.99,0 Z M7,1.2 A5.8,5.8 0 0 0 7,12.8 Z</StreamGeometry>
+  <StreamGeometry x:Key="HelpIcon">F0 M7,0 A7,7 0 1 1 6.99,0 Z M7,1 A6,6 0 1 0 7.01,1 Z M5,4.5 Q5,2.8 7,2.8 Q9,2.8 9,4.6 Q9,5.6 7.6,6.7 L7.6,8 H6.5 V6.3 Q8,5.4 8,4.6 Q8,3.8 7,3.8 Q6,3.8 6,4.5 Z M6.5,9 H7.6 V10.2 H6.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="InspectorIcon">F0 M7,0 A7,7 0 1 1 6.99,0 Z M7,1 A6,6 0 1 0 7.01,1 Z M6.45,3 H7.55 V4.25 H6.45 Z M6.45,5.4 H7.55 V10.5 H6.45 Z</StreamGeometry>
+</ResourceDictionary>

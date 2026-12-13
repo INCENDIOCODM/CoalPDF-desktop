@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.Views.Sidebars.LeftNavigationRailView">
+  <Border Classes="dock navigation-rail" Width="60" BorderThickness="0,0,1,0">
+    <StackPanel Margin="5,8" Spacing="8">
+      <ToggleButton x:Name="ThumbRail" Classes="rail" ToolTip.Tip="Pages" AutomationProperties.Name="Pages">
+        <PathIcon Data="{StaticResource PagesIcon}" Width="18" Height="18" />
+      </ToggleButton>
+      <ToggleButton x:Name="OutlineRail" Classes="rail" ToolTip.Tip="Outline" AutomationProperties.Name="Outline">
+        <PathIcon Data="{StaticResource OutlineIcon}" Width="18" Height="18" />
+      </ToggleButton>
+      <ToggleButton x:Name="BookmarkRail" Classes="rail" ToolTip.Tip="Bookmarks" AutomationProperties.Name="Bookmarks">
+        <PathIcon Data="{StaticResource BookmarkIcon}" Width="18" Height="18" />
+      </ToggleButton>
+      <ToggleButton x:Name="NotesRail" Classes="rail" ToolTip.Tip="Notes" AutomationProperties.Name="Notes">
+        <PathIcon Data="{StaticResource NotesIcon}" Width="18" Height="18" />
+      </ToggleButton>
+    </StackPanel>
+  </Border>
+</UserControl>

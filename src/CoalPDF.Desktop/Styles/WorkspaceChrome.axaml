@@ -1,0 +1,306 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ControlTheme x:Key="WorkspaceSliderTrack" TargetType="RepeatButton">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Height="3" VerticalAlignment="Center" CornerRadius="2" Background="{TemplateBinding Background}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+  <Style Selector="Border.chrome">
+    <Setter Property="Background" Value="{DynamicResource DockBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+  </Style>
+  <Style Selector="Border.command-ribbon">
+    <Setter Property="Background" Value="{DynamicResource RibbonBrush}" />
+  </Style>
+  <Style Selector="Border.navigation-rail">
+    <Setter Property="Background" Value="{DynamicResource RailBrush}" />
+  </Style>
+  <Style Selector="Border.status-chrome">
+    <Setter Property="Background" Value="{DynamicResource StatusBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Border.tool-divider">
+    <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="Button.icon-button, ToggleButton.icon-button">
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="StackPanel.title-action-content">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="7" />
+  </Style>
+  <Style Selector="TextBlock.title-action-label">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.compact-title TextBlock.title-action-label">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Border.compact-title TextBox.global-search">
+    <Setter Property="MaxWidth" Value="180" />
+  </Style>
+  <Style Selector="Button.title-action, ToggleButton.title-pill">
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="Border.compact-title Button.title-action, Border.compact-title ToggleButton.title-pill">
+    <Setter Property="Padding" Value="6,0" />
+  </Style>
+  <Style Selector="Window.wide-workspace TextBox.global-search">
+    <Setter Property="Margin" Value="102,0,0,0" />
+  </Style>
+  <Style Selector="Button.title-pill, ToggleButton.title-pill">
+    <Setter Property="Background" Value="{DynamicResource TabBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.title-pill:checked /template/ ContentPresenter, Border.layout-pill ToggleButton:checked /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ReaderSelectionBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.ribbon-tool:checked PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.rail">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="RailButtonSurface" Background="Transparent" CornerRadius="7">
+          <Grid>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Content="{TemplateBinding Content}" />
+            <Border x:Name="RailMark" IsVisible="False" Width="3" Height="19" CornerRadius="1.5"
+                    HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource AccentBrush}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton.rail:pointerover /template/ Border#RailButtonSurface, ToggleButton.rail:checked /template/ Border#RailButtonSurface">
+    <Setter Property="Background" Value="{DynamicResource ReaderSelectionBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.rail:checked /template/ Border#RailMark">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.zoom-readout">
+    <Setter Property="MinWidth" Value="52" />
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="Button.caption">
+    <Setter Property="Width" Value="35" />
+  </Style>
+  <Style Selector="Button.ribbon-tool, ToggleButton.ribbon-tool">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="ComboBox.ribbon-select">
+    <Setter Property="Height" Value="28" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Padding" Value="7,1" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem">
+    <Setter Property="Height" Value="34" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.tabs ListBoxItem:selected /template/ ContentPresenter, ListBox.tabs ListBoxItem:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Border.tab-chip">
+    <Setter Property="Padding" Value="9,0,5,0" />
+    <Setter Property="CornerRadius" Value="7" />
+  </Style>
+  <Style Selector="ListBoxItem:selected Border.tab-chip, ListBoxItem:pointerover Border.tab-chip">
+    <Setter Property="Background" Value="{DynamicResource TabBrush}" />
+  </Style>
+  <Style Selector="Button.new-document-tab">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ListBoxItem:selected Button.new-document-tab">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="ListBox.narrow-tabs ListBoxItem:selected Button.new-document-tab">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Border.pdf-badge">
+    <Setter Property="Background" Value="{DynamicResource PdfBadgeBrush}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="4,2" />
+  </Style>
+  <Style Selector="TextBlock.pdf-badge-label">
+    <Setter Property="Foreground" Value="{DynamicResource PdfBadgeInkBrush}" />
+    <Setter Property="FontSize" Value="9" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Border.layout-pill">
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="1" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Padding" Value="5,9" />
+    <Setter Property="Margin" Value="0,6,0,9" />
+  </Style>
+  <Style Selector="ListBox.thumbnails ListBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ReaderSelectionBrush}" />
+  </Style>
+  <Style Selector="Border.thumbnail-card">
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="2" />
+  </Style>
+  <Style Selector="Border.thumbnail-label">
+    <Setter Property="Padding" Value="7,2" />
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+  <Style Selector="ListBoxItem:selected Border.thumbnail-card">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected Border.thumbnail-label">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected Border.thumbnail-label TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AccentLabelBrush}" />
+  </Style>
+  <Style Selector="Button.theme-chip">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="WrapPanel.app-theme-chips">
+    <Setter Property="MaxWidth" Value="284" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="WrapPanel.pdf-preset-chips">
+    <Setter Property="MaxWidth" Value="267" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="WrapPanel.pdf-preset-chips Button">
+    <Setter Property="MinWidth" Value="49" />
+  </Style>
+  <Style Selector="Button.theme-chip.selected-chip">
+    <Setter Property="Background" Value="{DynamicResource ActiveBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Button.active-tool">
+    <Setter Property="Background" Value="{DynamicResource ActiveBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+  </Style>
+  <Style Selector="Button.preset-action">
+    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.switch">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="SwitchSurface" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <Grid x:Name="SwitchLayout" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <ContentPresenter x:Name="SwitchCaption" Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+            <Border x:Name="SwitchTrack" Grid.Column="1" Width="36" Height="19" VerticalAlignment="Center"
+                    CornerRadius="8" Background="{DynamicResource BorderSubtleBrush}">
+              <Border x:Name="SwitchThumb" Width="13" Height="13" CornerRadius="5"
+                      HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"
+                      Background="{DynamicResource AccentLabelBrush}">
+                <Border.Transitions><Transitions><ThicknessTransition Property="Margin" Duration="0:0:0.15" /></Transitions></Border.Transitions>
+              </Border>
+            </Border>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton.switch:pointerover /template/ Border#SwitchSurface">
+    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.switch:checked /template/ Border#SwitchTrack">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.switch:checked /template/ Border#SwitchThumb">
+    <Setter Property="Margin" Value="20,0,0,0" />
+  </Style>
+  <Style Selector="ToggleButton.switch:checked /template/ Border#SwitchThumb">
+    <Setter Property="Background" Value="{DynamicResource RailBrush}" />
+  </Style>
+  <Style Selector="ToggleButton.ribbon-switch /template/ Border#SwitchTrack">
+    <Setter Property="Grid.Column" Value="0" />
+  </Style>
+  <Style Selector="ToggleButton.ribbon-switch /template/ ContentPresenter#SwitchCaption">
+    <Setter Property="Grid.Column" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.inspector-switch">
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Slider.studio-slider">
+    <Setter Property="Height" Value="17" />
+    <Setter Property="MinHeight" Value="17" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent" Padding="1,0">
+          <Grid>
+          <Border Height="3" VerticalAlignment="Center" Margin="5,0" CornerRadius="2"
+                  Background="{DynamicResource BorderSubtleBrush}" />
+          <Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" Orientation="{TemplateBinding Orientation}">
+            <Track.DecreaseButton><RepeatButton x:Name="PART_DecreaseButton" Theme="{StaticResource WorkspaceSliderTrack}" Focusable="False" /></Track.DecreaseButton>
+            <Track.IncreaseButton><RepeatButton x:Name="PART_IncreaseButton" Theme="{StaticResource WorkspaceSliderTrack}" Focusable="False" /></Track.IncreaseButton>
+            <Thumb Width="14" Height="16" Classes="slider-thumb" />
+          </Track>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Thumb.slider-thumb">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Height="14" Width="14" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider.studio-slider /template/ RepeatButton#PART_DecreaseButton">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="Slider.studio-slider /template/ RepeatButton#PART_IncreaseButton">
+    <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+  </Style>
+  <Style Selector="Slider.grading-slider">
+    <Setter Property="Height" Value="20" />
+  </Style>
+  <Style Selector="Slider.grading-slider /template/ RepeatButton#PART_DecreaseButton">
+    <Setter Property="Background" Value="{DynamicResource GradingFillBrush}" />
+  </Style>
+  <Style Selector="Slider.grading-slider /template/ RepeatButton#PART_IncreaseButton">
+    <Setter Property="Background" Value="{DynamicResource GradingTrackBrush}" />
+  </Style>
+  <Style Selector="Slider.grading-slider /template/ Thumb">
+    <Setter Property="Background" Value="{DynamicResource GradingThumbBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GradingTrackBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Thumb.slider-thumb:pointerover, Thumb.slider-thumb:pressed">
+    <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+  </Style>
+</Styles>

@@ -1,0 +1,11 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CoalPDF.Desktop.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <StyleInclude Source="/Styles/StudioTheme.axaml" />
+    <StyleInclude Source="/Styles/ControlOverrides.axaml" />
+    <StyleInclude Source="/Styles/GhostButtons.axaml" />
+    <StyleInclude Source="/Styles/Scrollbars.axaml" />
+    <StyleInclude Source="/Styles/WorkspaceChrome.axaml" />
+  </Application.Styles>
+</Application>
